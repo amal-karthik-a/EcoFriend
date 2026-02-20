@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --color-eco-neon: #00ff88;
+  --color-eco-dark: #0f172a;
+  --color-eco-card: #1e293b;
+  --color-eco-text: #f8fafc;
+  --color-eco-muted: #94a3b8;
+  
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-eco-dark);
+    color: var(--color-eco-text);
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background-color: color-mix(in srgb, var(--color-eco-card) 60%, transparent);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+
+  .eco-gradient-text {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    background-image: linear-gradient(to right, #2dd4bf, var(--color-eco-neon));
+  }
+}
